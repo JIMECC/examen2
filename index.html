@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ClinVet</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo">🐾</div>
+        <div class="brand-text">
+          <strong>ClinVet</strong>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#" class="nav-link">Products</a>
+        <a href="#" class="nav-link">Solutions</a>
+        <a href="#" class="nav-link">Community</a>
+        <a href="#" class="nav-link">Resources</a>
+        <a href="#" class="nav-link">Contact</a>
+        <a href="#" class="nav-link">Contact</a>
+        <a href="#" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btn-signin" class="btn ghost">Sign in</button>
+        <button id="btn-register" class="btn">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="top-row">
+      <div class="module card" id="module-clientes">
+        <h3>Clientes</h3>
+        <form id="form-cliente" class="form">
+          <input type="hidden" id="cliente-id" />
+          <label>
+            Nombre
+            <input id="cliente-nombre" type="text" placeholder="Maria Perez" required />
+          </label>
+
+          <label>
+            CI / Teléfono
+            <input id="cliente-telefono" type="text" placeholder="00000000" />
+          </label>
+
+          <div class="form-actions big">
+            <button type="submit" class="btn add-blue" id="btn-agregar-cliente">Agregar</button>
+            <button type="button" class="btn delete-red" id="btn-borrar-form-cliente">Borrar</button>
+          </div>
+        </form>
+
+        <div class="list">
+          <h4>Lista de Clientes</h4>
+          <div id="lista-clientes" class="list-items" aria-live="polite"></div>
+        </div>
+
+        <div class="bottom-actions">
+          <button id="btn-limpiar-clientes" class="btn ghost">Limpiar lista (visual)</button>
+          <button id="btn-export-clientes" class="btn">Exportar clientes</button>
+        </div>
+      </div>
+
+      <div class="module card" id="module-mascotas">
+        <h3>Mascotas</h3>
+        <form id="form-mascota" class="form">
+          <input type="hidden" id="mascota-id" />
+          <label>
+            Nombre
+            <input id="mascota-nombre" type="text" placeholder="Firulais" required />
+          </label>
+
+          <label>
+            Especie
+            <select id="mascota-especie">
+              <option value="Perro">Perro</option>
+              <option value="Gato">Gato</option>
+              <option value="Ave">Ave</option>
+              <option value="Roedor">Roedor</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </label>
+
+          <label>
+            Edad (años)
+            <input id="mascota-edad" type="number" min="0" placeholder="2" />
+          </label>
+
+          <label>
+            Dueño (Cliente)
+            <select id="mascota-dueno">
+              <option value="">-- Seleccionar cliente --</option>
+            </select>
+          </label>
+
+          <div class="form-actions big">
+            <button type="submit" class="btn add-blue" id="btn-agregar-mascota">Agregar</button>
+            <button type="button" class="btn delete-red" id="btn-borrar-form-mascota">Borrar</button>
+          </div>
+        </form>
+
+        <div class="list">
+          <h4>Lista de Mascotas</h4>
+          <div id="lista-mascotas" class="list-items" aria-live="polite"></div>
+        </div>
+
+        <div class="bottom-actions">
+          <button id="btn-limpiar-mascotas" class="btn ghost">Limpiar lista (visual)</button>
+          <button id="btn-export-mascotas" class="btn">Exportar mascotas</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-row">
+      <h3 class="section-title">Latest reviews</h3>
+      <div class="cards-row" id="cards-latest"></div>
+    </section>
+
+    <section class="banner-row">
+      <div class="banner card">
+        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1400&auto=format&fit=crop" alt="Banner vet" />
+        <div class="banner-text">
+          <h2>Cuidamos a tus mascotas como parte de la familia</h2>
+          <p>Atención integral, cariño y profesionalismo.</p>
+        </div>
+      </div>
+
+      <div class="mini-table card">
+        <h4>Resumen rápido</h4>
+        <div class="tabla-resumen">
+         <table id="tabla-resumen">
+          <thead>
+            <tr>
+                <th>Mascota</th>
+                <th>Especie</th>
+                <th>Edad</th>
+                <th>Dueño</th>
+            </tr>
+         </thead>
+         <tbody id="mini-table-content">
+            <tr><td colspan="4" class="vacio">Cargando...</td></tr>
+         </tbody>
+         </table>
+        </div>
+        <div class="tabla-botones">
+            <button id="btn-act-mini" class="btn add-blue">Actualizar</button>
+            <button id="btn-del-mini" class="btn delete-red">Eliminar todo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-row">
+      <div class="heading">
+        <h3>Heading</h3>
+        <p class="muted">Subheading</p>
+      </div>
+
+      <div class="info-cards">
+        <article class="info-card card">
+          <img class="info-img" src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?q=80&w=800&auto=format&fit=crop" alt="pet1" />
+          <div class="info-content">
+            <h4>Title</h4>
+            <p>Body text for whatever you'd like to say. Add main takeaway points, quotes, or a short story.</p>
+            <button class="btn ghost small">Button</button>
+          </div>
+        </article>
+
+        <article class="info-card card">
+          <img class="info-img" src="https://images.unsplash.com/photo-1507149833265-60c372daea22?q=80&w=800&auto=format&fit=crop" alt="pet2" />
+          <div class="info-content">
+            <h4>Title</h4>
+            <p>Body text for whatever you'd like to say. Add main takeaway points, quotes, or a short story.</p>
+            <button class="btn ghost small">Button</button>
+          </div>
+        </article>
+
+        <article class="info-card card">
+          <img class="info-img" src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=800&auto=format&fit=crop" alt="pet3" />
+          <div class="info-content">
+            <h4>Title</h4>
+            <p>Body text for whatever you'd like to say. Add main takeaway points, quotes, or a short story.</p>
+            <button class="btn ghost small">Button</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">🐾</div>
+      </div>
+
+      <div class="footer-links">
+        <div class="col">
+          <h5>Use cases</h5>
+          <a>UI design</a><a>UX design</a><a>Wireframing</a><a>Brainstorming</a>
+        </div>
+        <div class="col">
+          <h5>Explore</h5>
+          <a>Design</a><a>Prototyping</a><a>Development features</a><a>Design systems</a>
+        </div>
+        <div class="col">
+          <h5>Resources</h5>
+          <a>Blog</a><a>Best practices</a><a>Support</a><a>Developers</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
